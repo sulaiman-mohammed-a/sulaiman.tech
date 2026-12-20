@@ -1,0 +1,4 @@
+baseURL = 'https://sulaiman.tech/'
+locale = 'en-us'
+title = 'My Cybersecurity blog'
+theme = 'ananke'

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Posts on My Cybersecurity blog</title>
+		<link>https://sulaiman.tech/posts/</link>
+		<description>Recent content in Posts on My Cybersecurity blog</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 20 Dec 2026 22:49:54 +0300</lastBuildDate>
+		
+			<atom:link href="https://sulaiman.tech/posts/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>My First Post</title>
+				<link>https://sulaiman.tech/posts/my-first-post/</link>
+				<pubDate>Sun, 20 Dec 2026 22:49:54 +0300</pubDate>
+				<guid>https://sulaiman.tech/posts/my-first-post/</guid>
+				<description>&lt;p&gt;## Introduction&lt;/p&gt;&#xA;&lt;p&gt;This is **bold** text, and this is *emphasized* text.&lt;/p&gt;&#xA;&lt;p&gt;Visit the [Hugo](&lt;a href=&#34;https://gohugo.io&#34;&gt;https://gohugo.io&lt;/a&gt;) website!&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
