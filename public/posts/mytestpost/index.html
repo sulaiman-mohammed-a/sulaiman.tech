@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Understanding the OSI Model in Cybersecurity | My Cybersecurity blog</title>
+<meta name="description" content="A practical introduction to the seven layers of the OSI model and their relevance to cybersecurity.">
+<meta name="author" content="Sulaiman Mohammed">
+<link rel="canonical" href="http://localhost:1313/posts/mytestpost/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.8441d22f6ac30df65a5ffd13ff8ff2fb46338909d05d878c12049eced0f0587e.css" integrity="sha256-hEHSL2rDDfZaX/0T/4/y&#43;0YziQnQXYeMEgSeztDwWH4=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
+<meta name="theme-color" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="http://localhost:1313/posts/mytestpost/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="My Cybersecurity blog (Alt + H)">My Cybersecurity blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">Posts</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      Understanding the OSI Model in Cybersecurity
+    </h1>
+    <div class="post-description">
+      A practical introduction to the seven layers of the OSI model and their relevance to cybersecurity.
+    </div>
+    <div class="post-meta">
+
+<span title='2026-12-21T00:00:00+00:00'>December 21, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Sulaiman Mohammed</span>
+
+</div>
+  </header> <details class="toc"  open>
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#introduction" aria-label="Introduction">Introduction</a></li>
+            <li>
+                <a href="#the-seven-layers-of-the-osi-model" aria-label="The Seven Layers of the OSI Model">The Seven Layers of the OSI Model</a></li>
+            <li>
+                <a href="#layer-1--physical" aria-label="Layer 1 – Physical">Layer 1 – Physical</a><ul>
+                    
+            <li>
+                <a href="#security-considerations" aria-label="Security Considerations">Security Considerations</a></li></ul>
+            </li>
+            <li>
+                <a href="#layer-2--data-link" aria-label="Layer 2 – Data Link">Layer 2 – Data Link</a><ul>
+                    
+            <li>
+                <a href="#security-considerations-1" aria-label="Security Considerations">Security Considerations</a></li></ul>
+            </li>
+            <li>
+                <a href="#layer-3--network" aria-label="Layer 3 – Network">Layer 3 – Network</a><ul>
+                    
+            <li>
+                <a href="#practical-example" aria-label="Practical Example">Practical Example</a></li></ul>
+            </li>
+            <li>
+                <a href="#layer-4--transport" aria-label="Layer 4 – Transport">Layer 4 – Transport</a></li>
+            <li>
+                <a href="#layers-5-6-and-7" aria-label="Layers 5, 6 and 7">Layers 5, 6 and 7</a></li>
+            <li>
+                <a href="#my-recommendations" aria-label="My Recommendations">My Recommendations</a></li>
+            <li>
+                <a href="#conclusion" aria-label="Conclusion">Conclusion</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><h2 id="introduction">Introduction<a hidden class="anchor" aria-hidden="true" href="#introduction">#</a></h2>
+<p>The OSI (Open Systems Interconnection) model is one of the fundamental concepts every networking and cybersecurity professional should understand.</p>
+<p>In this article, we will explore the seven layers of the OSI model and their relevance to modern cybersecurity.</p>
+<h2 id="the-seven-layers-of-the-osi-model">The Seven Layers of the OSI Model<a hidden class="anchor" aria-hidden="true" href="#the-seven-layers-of-the-osi-model">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Name</th>
+					<th>Example</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>7</td>
+					<td>Application</td>
+					<td>HTTP, DNS, SMTP</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>Presentation</td>
+					<td>Encryption, Encoding</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Session</td>
+					<td>Session Management</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Transport</td>
+					<td>TCP, UDP</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Network</td>
+					<td>IP, ICMP</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Data Link</td>
+					<td>Ethernet, MAC</td>
+			</tr>
+			<tr>
+					<td>1</td>
+					<td>Physical</td>
+					<td>Fiber, Copper</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="layer-1--physical">Layer 1 – Physical<a hidden class="anchor" aria-hidden="true" href="#layer-1--physical">#</a></h2>
+<p>The physical layer is responsible for transmitting raw bits across physical media.</p>
+<p>Examples include:</p>
+<ul>
+<li>Ethernet cables</li>
+<li>Fiber optic cables</li>
+<li>Network connectors</li>
+<li>Wireless radio signals</li>
+</ul>
+<h3 id="security-considerations">Security Considerations<a hidden class="anchor" aria-hidden="true" href="#security-considerations">#</a></h3>
+<ul>
+<li>Physical access control</li>
+<li>Unauthorized cable connections</li>
+<li>Hardware tampering</li>
+</ul>
+<h2 id="layer-2--data-link">Layer 2 – Data Link<a hidden class="anchor" aria-hidden="true" href="#layer-2--data-link">#</a></h2>
+<p>The data link layer handles communication between devices on the same local network.</p>
+<p>Common technologies include:</p>
+<ul>
+<li>VLANs</li>
+<li>MAC addresses</li>
+<li>Ethernet switches</li>
+<li>Spanning Tree Protocol</li>
+</ul>
+<h3 id="security-considerations-1">Security Considerations<a hidden class="anchor" aria-hidden="true" href="#security-considerations-1">#</a></h3>
+<ul>
+<li>ARP spoofing</li>
+<li>MAC flooding</li>
+<li>VLAN hopping</li>
+</ul>
+<h2 id="layer-3--network">Layer 3 – Network<a hidden class="anchor" aria-hidden="true" href="#layer-3--network">#</a></h2>
+<p>The network layer is responsible for routing packets between different networks.</p>
+<h3 id="practical-example">Practical Example<a hidden class="anchor" aria-hidden="true" href="#practical-example">#</a></h3>
+<p>To check your network configuration on Linux, run:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip addr show
+</span></span></code></pre></div><p>On Windows, use:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>ipconfig /all
+</span></span></code></pre></div><h2 id="layer-4--transport">Layer 4 – Transport<a hidden class="anchor" aria-hidden="true" href="#layer-4--transport">#</a></h2>
+<p>The transport layer provides communication between applications using protocols such as TCP and UDP.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Protocol</th>
+					<th>Port</th>
+					<th>Service</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>TCP</td>
+					<td>22</td>
+					<td>SSH</td>
+			</tr>
+			<tr>
+					<td>TCP</td>
+					<td>443</td>
+					<td>HTTPS</td>
+			</tr>
+			<tr>
+					<td>UDP</td>
+					<td>53</td>
+					<td>DNS</td>
+			</tr>
+			<tr>
+					<td>TCP</td>
+					<td>3389</td>
+					<td>RDP</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="layers-5-6-and-7">Layers 5, 6 and 7<a hidden class="anchor" aria-hidden="true" href="#layers-5-6-and-7">#</a></h2>
+<p>These layers handle session management, data representation and application-level communication.</p>
+<p>Some common application protocols include:</p>
+<ul>
+<li>HTTP and HTTPS</li>
+<li>DNS</li>
+<li>SMTP</li>
+<li>FTP</li>
+</ul>
+<h2 id="my-recommendations">My Recommendations<a hidden class="anchor" aria-hidden="true" href="#my-recommendations">#</a></h2>
+<p>Based on a defense-in-depth approach, organizations should implement:</p>
+<ol>
+<li>Network segmentation.</li>
+<li>Strict firewall policies.</li>
+<li>Network access control.</li>
+<li>Centralized logging and monitoring.</li>
+<li>Regular security assessments.</li>
+</ol>
+<blockquote>
+<p>Security is a continuous process that requires visibility, prevention and continuous improvement.</p>
+</blockquote>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>Understanding the OSI model provides a strong foundation for network troubleshooting, security architecture and cybersecurity investigations.</p>
+<hr>
+<p><strong>Thanks for reading!</strong></p>
+<p>Feel free to explore my other networking and cybersecurity articles.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/networking/">Networking</a></li>
+      <li><a href="http://localhost:1313/tags/cybersecurity/">Cybersecurity</a></li>
+      <li><a href="http://localhost:1313/tags/osi-model/">OSI Model</a></li>
+      <li><a href="http://localhost:1313/tags/fundamentals/">Fundamentals</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="http://localhost:1313/posts/my-first-post/">
+    <span class="title">Next »</span>
+    <span>My First Post</span>
+  </a>
+</nav>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="http://localhost:1313/">My Cybersecurity blog</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
