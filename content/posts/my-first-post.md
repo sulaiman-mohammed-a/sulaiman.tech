@@ -16,3 +16,11 @@ Visit the \[Hugo](https://gohugo.io) website!
 
 
 
+```powershell
+ip addr show
+whoami
+pwd
+```
+
+
+
