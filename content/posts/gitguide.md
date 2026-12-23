@@ -1,66 +1,62 @@
+
+
 +++
 
-title = 'How to use Git T'
-
-date = '2026-12-21'
+date = '2026-12-23T14:06:57+03:00'
 
 draft = false
 
-author = 'Sulaiman Mohammed'
-
-description = 'A Guide on how to use git and github.'
-
-tags = \['Github', 'Fundamentals']
-
-categories = \['Github']
-
-ShowToc = true
-
-TocOpen = true
-
-ShowReadingTime = true
-
-ShowBreadCrumbs = true
-
-ShowPostNavLinks = true
-
-ShowCodeCopyButtons = true
-
-ShowShareButtons = true
+title = 'How to use Git'
 
 +++
 
 
 
-\## basic first time git setup :-
+
+
+\## Basic first time git setup
 
 
 
-git config –global user.name “Sulaiman”
+```bash
 
-git config –global user.email sulaiman@gxrit.com
+git config --global user.name "Sulaiman"
 
-git config –global init.default branch main
+git config --global user.email "sulaiman@gxrit.com"
 
+git config --global init.defaultBranch main
 
-
-\## Create repository :-
-
-
-
-open gitbash in the relavent folder , or navigate to the folder using cd
-
-run command git init
-
-Remository is created successfully , check status using git status command
+```
 
 
 
-\## Track the files in the folder :-
+\## Create repository
 
 
 
+Open Git Bash in the relevant folder, or navigate to the folder using `cd`, then run:
 
 
 
+```bash
+
+git init
+
+```
+
+
+
+The repository is created successfully. Check its status with:
+
+
+
+```bash
+
+git status
+
+```
+
+
+
+\## Track the files in the folder
 
