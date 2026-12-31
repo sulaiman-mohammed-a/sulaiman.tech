@@ -2,8 +2,11 @@
 title = 'Understanding the OSI Model in Cybersecurity'
 date = '2026-12-21'
 draft = false
+slug = 'osi-model-cybersecurity'
+aliases = ['/posts/mytestpost/']
 author = 'Sulaiman Mohammed'
 description = 'A practical introduction to the seven layers of the OSI model and their relevance to cybersecurity.'
+summary = 'A practical introduction to the seven layers of the OSI model and their relevance to cybersecurity.'
 tags = ['Networking', 'Cybersecurity', 'OSI Model', 'Fundamentals']
 categories = ['Networking']
 ShowToc = true

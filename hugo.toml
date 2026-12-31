@@ -1,7 +1,25 @@
 baseURL = 'https://sulaiman.tech/'
 locale = 'en-us'
-title = 'My Cybersecurity blog'
+title = 'Sulaiman Mohammed'
 theme = 'PaperMod'
+
+[params]
+  author = 'Sulaiman Mohammed'
+  description = 'Practical notes on cybersecurity and networking by Sulaiman Mohammed, cybersecurity specialist.'
+  # Preview image shown when a page is shared on LinkedIn
+  images = ['share.png']
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+
+  [params.homeInfoParams]
+    Title = "Hi, I'm Sulaiman Mohammed"
+    Content = "I'm a cybersecurity specialist. This is where I write practical notes on security, networking and the tools I use. [More about me](/about/)."
+
+  [[params.socialIcons]]
+    name = 'linkedin'
+    url = 'https://www.linkedin.com/in/mosulai'
 
 [caches]
   [caches.images]
@@ -9,6 +27,18 @@ theme = 'PaperMod'
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[[menu.main]]
+  identifier = "posts"
+  name = "Posts"
+  url = "/posts/"
+  weight = 5
+
+[[menu.main]]
+  identifier = "about"
+  name = "About"
+  url = "/about/"
+  weight = 7
 
 [[menu.main]]
   identifier = "search"
